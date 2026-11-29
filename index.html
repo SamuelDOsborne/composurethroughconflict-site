@@ -1825,6 +1825,8 @@
             .spoken-at { padding: 56px 24px 64px; }
             .spoken-at-cai img { height: 64px; }
         }
+        /* Reel button: clean ring play icon (replaces the emoji, which iPhones drew as a blue box) */
+        .mcta .watch .mcta-play { width: 20px; height: 20px; flex: 0 0 auto; color: var(--t-accent, currentColor); }
     </style>
     <script>
         // Turn on motion before first paint (skipped for visitors who ask for reduced motion)
@@ -2385,7 +2387,7 @@
 
     <!-- Sticky mobile booking bar -->
     <div class="mcta" id="mcta" aria-label="Book this program">
-        <button type="button" class="watch" id="mctaWatch" hidden>&#9654; Reel</button>
+        <button type="button" class="watch" id="mctaWatch" hidden><svg class="mcta-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 7.8v8.4l6.6-4.2z" fill="currentColor"/></svg>Reel</button>
         <a href="#contact" class="go">Request This Program</a>
     </div>
 
@@ -2520,7 +2522,7 @@
                         const p = Stream(f); let paused = false;
                         p.addEventListener('playing', () => { if (!paused) box.classList.add('on'); });
                         p.addEventListener('timeupdate', () => { if (p.currentTime >= CTC.loopEnd - 0.2) p.currentTime = CTC.loopStart; });
-                        t.addEventListener('click', () => { paused = !paused; if (paused) { p.pause(); t.innerHTML = '&#9654;'; t.setAttribute('aria-label', 'Play background video'); } else { p.play(); t.innerHTML = '&#10073;&#10073;'; t.setAttribute('aria-label', 'Pause background video'); } });
+                        t.addEventListener('click', () => { paused = !paused; if (paused) { p.pause(); t.innerHTML = '&#9654;&#xFE0E;'; t.setAttribute('aria-label', 'Play background video'); } else { p.play(); t.innerHTML = '&#10073;&#10073;'; t.setAttribute('aria-label', 'Pause background video'); } });
                     }).catch(() => {});
                 }
                 if (document.readyState === 'complete') setTimeout(start, 600); else window.addEventListener('load', () => setTimeout(start, 600));
