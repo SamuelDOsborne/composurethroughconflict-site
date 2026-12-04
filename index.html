@@ -1532,16 +1532,20 @@
         .hero-title .hw { display: inline-block; }
         .cine .hero-title .hw { opacity: 0; transform: translateX(-60px); animation: wordIn .9s cubic-bezier(.2,.7,.2,1) forwards; }
         @keyframes wordIn { to { opacity: 1; transform: none; } }
-        /* "Conflict": letters slide in from the right in a staggered cascade, each one arriving a little later than the last */
+        /* "Through": the word sweeps in from the left, letter by letter with a motion blur, while a red line runs underneath it and away (moving through conflict to composure) */
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-        .hero-title .hw-letters { display: inline-block; white-space: nowrap; }
-        .hero-title .hl { display: inline-block; }
-        .cine .hero-title .hl { opacity: 0; transform: translateX(1.1em); filter: blur(6px); animation: letterIn .95s cubic-bezier(.16,1,.3,1) forwards; }
-        @keyframes letterIn { 60% { filter: blur(0); } to { opacity: 1; transform: none; filter: blur(0); } }
-        /* once the cascade has landed, "Conflict" opens up with a little air between its letters */
-        .cine-hero .hero-title .hw-air { letter-spacing: .03em; }
-        .cine .cine-hero .hero-title .hw-air { animation: letterAir 1.1s cubic-bezier(.65,0,.35,1) 2.3s both; }
-        @keyframes letterAir { from { letter-spacing: -.055em; } to { letter-spacing: .03em; } }
+        .hero-title .tw { display: inline-block; white-space: nowrap; }
+        .hero-title .tl { display: inline-block; }
+        .cine .hero-title em.hw-through { opacity: 1; transform: none; animation: none; }
+        .cine .hero-title .tw { position: relative; }
+        .cine .hero-title .tl { opacity: 0; transform: translateX(-1.6em) skewX(-14deg); filter: blur(8px); animation: sweepIn 1s cubic-bezier(.16,1,.3,1) var(--d) forwards; }
+        @keyframes sweepIn { 50% { filter: blur(0); } to { opacity: 1; transform: none; filter: blur(0); } }
+        .cine .hero-title .tw::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.04em; height: .06em; background: currentColor; transform: scaleX(0); transform-origin: left; animation: sweepLine 1.6s cubic-bezier(.65,0,.35,1) .8s forwards; }
+        @keyframes sweepLine { 0% { transform: scaleX(0); transform-origin: left; } 50% { transform: scaleX(1); transform-origin: left; } 50.1% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+        /* "Composure" and "Conflict": a touch more space between the letters than the tight headline default */
+        .cine-hero .hero-title .hw-sp { letter-spacing: -.025em; }
+        .cine-hero h1.hero-title { line-height: 1.02; } /* room between lines so the "p" in Composure never touches the "f" in Conflict */
+        @media (max-width: 900px) { .cine-hero h1.hero-title { font-size: clamp(46px, 14.6vw, 84px); } } /* a hair smaller on phones so the wider "Composure" still fits */
         .cine .hfade { opacity: 0; animation: heroFade 1s ease forwards; }
         @keyframes heroFade { to { opacity: 1; } }
 
@@ -1872,7 +1876,7 @@
         </div>
         <div class="hero-grid">
             <div class="hero-content">
-                <h1 class="hero-title"><span class="hw" style="animation-delay:.4s">Composure</span> <em class="hw" style="animation-delay:.85s">Through</em> <span class="hw" style="animation-delay:1.3s"><span class="hw-letters hw-air">Conflict</span></span></h1>
+                <h1 class="hero-title"><span class="hw hw-sp" style="animation-delay:.4s">Composure</span> <em class="hw hw-through"><span class="sr-only">Through</span><span class="tw" aria-hidden="true"><span class="tl" style="--d:0.85s">T</span><span class="tl" style="--d:0.92s">h</span><span class="tl" style="--d:0.99s">r</span><span class="tl" style="--d:1.06s">o</span><span class="tl" style="--d:1.13s">u</span><span class="tl" style="--d:1.20s">g</span><span class="tl" style="--d:1.27s">h</span></span></em> <span class="hw hw-sp" style="animation-delay:1.5s">Conflict</span></h1>
                 <p class="hero-kicker hfade" style="animation-delay:2.1s">Stop Taking Things So Personally</p>
                 <p class="hero-subtitle hfade" style="animation-delay:2.3s">A keynote and workshop for attorneys on staying calm and clear-headed in conflict. Built for legal conferences, bar associations and law firms, with CLE materials provided.</p>
                 <div class="hero-presented-by hfade" style="animation-delay:2.5s">Presented By</div>
