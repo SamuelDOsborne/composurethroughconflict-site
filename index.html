@@ -1539,6 +1539,9 @@
         .cine .hero-title em.hw-through { opacity: 1; transform: none; animation: none; }
         .cine .hero-title .tl { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); filter: blur(5px); animation: settle 1.5s cubic-bezier(.22,1,.36,1) var(--d) forwards; }
         @keyframes settle { 35% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; filter: blur(0); } }
+        /* "Composure" and "Conflict": a touch more space between the letters than the tight headline default */
+        .cine-hero .hero-title .hw-sp { letter-spacing: -.025em; }
+        @media (max-width: 900px) { .cine-hero h1.hero-title { font-size: clamp(46px, 14.6vw, 84px); } } /* a hair smaller on phones so the wider "Composure" still fits */
         .cine .hfade { opacity: 0; animation: heroFade 1s ease forwards; }
         @keyframes heroFade { to { opacity: 1; } }
 
@@ -1869,7 +1872,7 @@
         </div>
         <div class="hero-grid">
             <div class="hero-content">
-                <h1 class="hero-title"><span class="hw" style="animation-delay:.4s">Composure</span> <em class="hw hw-through"><span class="sr-only">Through</span><span class="tw" aria-hidden="true"><span class="tl" style="--x:-.35em;--y:-.45em;--r:-14deg;--d:0.85s">T</span><span class="tl" style="--x:.25em;--y:.55em;--r:11deg;--d:0.92s">h</span><span class="tl" style="--x:-.2em;--y:-.6em;--r:-18deg;--d:0.99s">r</span><span class="tl" style="--x:.3em;--y:.4em;--r:16deg;--d:1.06s">o</span><span class="tl" style="--x:-.25em;--y:.5em;--r:-9deg;--d:1.13s">u</span><span class="tl" style="--x:.35em;--y:-.5em;--r:14deg;--d:1.20s">g</span><span class="tl" style="--x:-.15em;--y:.45em;--r:-12deg;--d:1.27s">h</span></span></em> <span class="hw" style="animation-delay:1.5s">Conflict</span></h1>
+                <h1 class="hero-title"><span class="hw hw-sp" style="animation-delay:.4s">Composure</span> <em class="hw hw-through"><span class="sr-only">Through</span><span class="tw" aria-hidden="true"><span class="tl" style="--x:-.35em;--y:-.45em;--r:-14deg;--d:0.85s">T</span><span class="tl" style="--x:.25em;--y:.55em;--r:11deg;--d:0.92s">h</span><span class="tl" style="--x:-.2em;--y:-.6em;--r:-18deg;--d:0.99s">r</span><span class="tl" style="--x:.3em;--y:.4em;--r:16deg;--d:1.06s">o</span><span class="tl" style="--x:-.25em;--y:.5em;--r:-9deg;--d:1.13s">u</span><span class="tl" style="--x:.35em;--y:-.5em;--r:14deg;--d:1.20s">g</span><span class="tl" style="--x:-.15em;--y:.45em;--r:-12deg;--d:1.27s">h</span></span></em> <span class="hw hw-sp" style="animation-delay:1.5s">Conflict</span></h1>
                 <p class="hero-kicker hfade" style="animation-delay:2.1s">Stop Taking Things So Personally</p>
                 <p class="hero-subtitle hfade" style="animation-delay:2.3s">A keynote and workshop for attorneys on staying calm and clear-headed in conflict. Built for legal conferences, bar associations and law firms, with CLE materials provided.</p>
                 <div class="hero-presented-by hfade" style="animation-delay:2.5s">Presented By</div>
