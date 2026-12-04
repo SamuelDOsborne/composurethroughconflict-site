@@ -1541,6 +1541,7 @@
         @keyframes settle { 35% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; filter: blur(0); } }
         /* "Composure" and "Conflict": a touch more space between the letters than the tight headline default */
         .cine-hero .hero-title .hw-sp { letter-spacing: -.025em; }
+        .cine-hero h1.hero-title { line-height: 1.02; } /* room between lines so the "p" in Composure never touches the "f" in Conflict */
         @media (max-width: 900px) { .cine-hero h1.hero-title { font-size: clamp(46px, 14.6vw, 84px); } } /* a hair smaller on phones so the wider "Composure" still fits */
         .cine .hfade { opacity: 0; animation: heroFade 1s ease forwards; }
         @keyframes heroFade { to { opacity: 1; } }
