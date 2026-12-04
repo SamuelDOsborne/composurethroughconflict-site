@@ -1532,26 +1532,16 @@
         .hero-title .hw { display: inline-block; }
         .cine .hero-title .hw { opacity: 0; transform: translateX(-60px); animation: wordIn .9s cubic-bezier(.2,.7,.2,1) forwards; }
         @keyframes wordIn { to { opacity: 1; transform: none; } }
-        /* "Through": the word arrives shaking, as if under pressure, and the shaking slowly calms to stillness (composure, reached through conflict) */
+        /* "Through": the word sweeps in from the left, letter by letter with a motion blur, while a red line runs underneath it and away (moving through conflict to composure) */
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
         .hero-title .tw { display: inline-block; white-space: nowrap; }
         .hero-title .tl { display: inline-block; }
         .cine .hero-title em.hw-through { opacity: 1; transform: none; animation: none; }
-        .cine .hero-title .tl { opacity: 0; transform: none; filter: none; animation: tremorIn .3s ease .85s forwards, tremor 1.8s linear .85s; }
-        .cine .hero-title .tl:nth-child(odd) { animation-name: tremorIn, tremorB; }
-        @keyframes tremorIn { to { opacity: 1; } }
-        @keyframes tremor {
-          0% { transform: translate(0.108em,-0.090em) rotate(6deg); } 8% { transform: translate(-0.108em,0.090em) rotate(-6deg); }
-          16% { transform: translate(0.090em,0.072em) rotate(4.5deg); } 24% { transform: translate(-0.072em,-0.072em) rotate(-4.5deg); }
-          34% { transform: translate(0.054em,0.036em) rotate(3deg); } 46% { transform: translate(-0.036em,-0.036em) rotate(-1.8deg); }
-          60% { transform: translate(0.018em,0.018em) rotate(0.9deg); } 76% { transform: translate(-0.009em,0) rotate(-0.3deg); }
-          100% { transform: none; } }
-        @keyframes tremorB {
-          0% { transform: translate(-0.108em,0.090em) rotate(-6deg); } 8% { transform: translate(0.108em,-0.090em) rotate(6deg); }
-          16% { transform: translate(-0.090em,-0.072em) rotate(-4.5deg); } 24% { transform: translate(0.072em,0.072em) rotate(4.5deg); }
-          34% { transform: translate(-0.054em,-0.036em) rotate(-3deg); } 46% { transform: translate(0.036em,0.036em) rotate(1.8deg); }
-          60% { transform: translate(-0.018em,-0.018em) rotate(-0.9deg); } 76% { transform: translate(0.009em,0) rotate(0.3deg); }
-          100% { transform: none; } }
+        .cine .hero-title .tw { position: relative; }
+        .cine .hero-title .tl { opacity: 0; transform: translateX(-1.6em) skewX(-14deg); filter: blur(8px); animation: sweepIn 1s cubic-bezier(.16,1,.3,1) var(--d) forwards; }
+        @keyframes sweepIn { 50% { filter: blur(0); } to { opacity: 1; transform: none; filter: blur(0); } }
+        .cine .hero-title .tw::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.04em; height: .06em; background: currentColor; transform: scaleX(0); transform-origin: left; animation: sweepLine 1.6s cubic-bezier(.65,0,.35,1) .8s forwards; }
+        @keyframes sweepLine { 0% { transform: scaleX(0); transform-origin: left; } 50% { transform: scaleX(1); transform-origin: left; } 50.1% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
         /* "Composure" and "Conflict": a touch more space between the letters than the tight headline default */
         .cine-hero .hero-title .hw-sp { letter-spacing: -.025em; }
         .cine-hero h1.hero-title { line-height: 1.02; } /* room between lines so the "p" in Composure never touches the "f" in Conflict */
@@ -1886,7 +1876,7 @@
         </div>
         <div class="hero-grid">
             <div class="hero-content">
-                <h1 class="hero-title"><span class="hw hw-sp" style="animation-delay:.4s">Composure</span> <em class="hw hw-through"><span class="sr-only">Through</span><span class="tw" aria-hidden="true"><span class="tl">T</span><span class="tl">h</span><span class="tl">r</span><span class="tl">o</span><span class="tl">u</span><span class="tl">g</span><span class="tl">h</span></span></em> <span class="hw hw-sp" style="animation-delay:1.5s">Conflict</span></h1>
+                <h1 class="hero-title"><span class="hw hw-sp" style="animation-delay:.4s">Composure</span> <em class="hw hw-through"><span class="sr-only">Through</span><span class="tw" aria-hidden="true"><span class="tl" style="--d:0.85s">T</span><span class="tl" style="--d:0.92s">h</span><span class="tl" style="--d:0.99s">r</span><span class="tl" style="--d:1.06s">o</span><span class="tl" style="--d:1.13s">u</span><span class="tl" style="--d:1.20s">g</span><span class="tl" style="--d:1.27s">h</span></span></em> <span class="hw hw-sp" style="animation-delay:1.5s">Conflict</span></h1>
                 <p class="hero-kicker hfade" style="animation-delay:2.1s">Stop Taking Things So Personally</p>
                 <p class="hero-subtitle hfade" style="animation-delay:2.3s">A keynote and workshop for attorneys on staying calm and clear-headed in conflict. Built for legal conferences, bar associations and law firms, with CLE materials provided.</p>
                 <div class="hero-presented-by hfade" style="animation-delay:2.5s">Presented By</div>
