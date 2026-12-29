@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://composurethroughconflict.com/images/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Composure Through Conflict | Sam Osborne &amp; David Graf">
-    <meta name="twitter:description" content="Rated 4.7/5 across 39 evaluations at the CAI National Law Seminar 2026.">speaker
+    <meta name="twitter:description" content="Rated 4.7/5 across 39 evaluations at the CAI National Law Seminar 2026.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1831,6 +1831,55 @@
         }
         /* Reel button: clean ring play icon (replaces the emoji, which iPhones drew as a blue box) */
         .mcta .watch .mcta-play { width: 20px; height: 20px; flex: 0 0 auto; color: var(--t-accent, currentColor); }
+        /* ===== CINEMATIC HERO: the film fills the whole first screen, headline and buttons sit on top of it ===== */
+        .hero.cine-hero { background: #070708; min-height: 100vh; min-height: 100svh; padding: 0; justify-content: flex-end; }
+        .cine-hero .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; z-index: 0; }
+        .hero-vid, .cine-hero .hero-kb { filter: brightness(.86) contrast(1.14) saturate(.88) !important; object-position: 85% 30% !important; }
+        /* shading: dark on the left behind the words, dark at the foot, a light veil at the top for the menu */
+        .cine-hero .hero-media::after { z-index: 2; background:
+            linear-gradient(90deg, rgba(7,7,8,.86) 0%, rgba(7,7,8,.66) 34%, rgba(7,7,8,.16) 66%, rgba(7,7,8,0) 100%),
+            linear-gradient(0deg, rgba(7,7,8,.88) 0%, rgba(7,7,8,.3) 34%, rgba(7,7,8,0) 60%),
+            linear-gradient(180deg, rgba(7,7,8,.62) 0%, rgba(7,7,8,0) 20%); }
+        .cine .hero-vid { animation: heroPush 29s ease-in-out infinite alternate; transform-origin: 70% 0%; }
+        @keyframes heroPush { from { transform: scale(1); } to { transform: scale(1.07); } }
+        .cine-hero .lb { background: #000; }
+        .cine-hero .hero-grid { padding: 96px max(40px, calc((100% - 1320px) / 2)) clamp(32px, 5.5vh, 72px); }
+        .cine-hero .hero-content { grid-template-columns: minmax(0, 1fr); max-width: none; padding: 0; }
+        .cine-hero .hero-content > * { grid-column: 1 !important; grid-row: auto !important; max-width: 480px; }
+        .cine-hero .hero-title .hw { display: block; width: fit-content; }
+        .cine-hero h1.hero-title { color: #fff; max-width: none; font-size: clamp(56px, min(7.4vw, 12vh), 132px); line-height: .92; margin-bottom: clamp(16px, 2.6vh, 32px); }
+        .hero-kicker { font-size: clamp(22px, 2vw, 28px); margin-bottom: 10px !important; }
+        .hero-presented-by { margin: clamp(14px, 2.2vh, 24px) 0 6px; }
+        .hero-title em, .hero-presented-by, .hero-speakers .plus { color: var(--t-ps-em); }
+        .hero-kicker, .cine-hero .hero-speakers { color: #fff; }
+        .cine-hero .hero-subtitle { color: rgba(255,255,255,.84); }
+        .hero-speakers .cred { color: rgba(255,255,255,.72); }
+        .cine-hero .hero-speakers { font-size: 21px; white-space: nowrap; }
+        .cine-hero .hero-cta-group { max-width: none; margin-top: clamp(20px, 3.2vh, 36px); }
+        .cine-hero .btn-primary:hover { background: #fff; color: var(--t-head); }
+        .cine-hero .btn-ghost-play { color: #fff; border-color: rgba(255,255,255,.75); }
+        .cine-hero .btn-ghost-play:hover { background: #fff; color: var(--t-head); border-color: #fff; }
+        .hero-play { display: none; } /* "Watch the Session" in the button row opens the same video */
+        /* menu: clear over the film, back to solid white once you scroll */
+        nav { transition: background .35s ease, border-color .35s ease; }
+        nav:not(.scrolled) { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+        nav:not(.scrolled) .nav-logo { color: #fff; }
+        nav:not(.scrolled) .nav-toggle span { background: #fff; }
+        @media (min-width: 769px) {
+            nav:not(.scrolled) .nav-links a { color: #fff; }
+            nav:not(.scrolled) .nav-links a:not(.nav-cta):hover { color: rgba(255,255,255,.7); }
+        }
+        @media (max-width: 900px) {
+            .cine-hero .hero-media { bottom: auto; height: min(68vh, 118vw); height: min(68svh, 118vw); }
+            .hero-vid, .cine-hero .hero-kb { object-position: 50% 20% !important; }
+            .cine-hero .hero-media::after { background:
+                linear-gradient(0deg, #070708 0%, rgba(7,7,8,.82) 24%, rgba(7,7,8,.2) 58%, rgba(7,7,8,0) 75%),
+                linear-gradient(180deg, rgba(7,7,8,.6) 0%, rgba(7,7,8,0) 22%); }
+            .cine-hero .hero-grid { padding: min(40vh, 84vw) 20px 36px; padding-top: min(40svh, 84vw); }
+            .cine-hero h1.hero-title { font-size: clamp(46px, 14.6vw, 84px); margin-bottom: 22px; }
+            .cine-hero .hero-speakers { font-size: 18px; gap: 4px 10px; flex-wrap: wrap; }
+        }
+        @media (prefers-reduced-motion: reduce) { .cine .hero-vid { animation: none; } }
     </style>
     <script>
         // Turn on motion before first paint (skipped for visitors who ask for reduced motion)
@@ -1871,8 +1920,8 @@
             <img class="hero-kb k1" src="images/ctc-hero-dave.jpg" alt="" width="1918" height="860" fetchpriority="high">
             <img class="hero-kb k2" src="images/ctc-hero-sam.jpg" alt="" width="1918" height="700" loading="eager">
             <!-- Background video, hosted on this site: Sam and Dave together (4:16.7-4:18.6), then back and forth: Sam 0:52, Dave 1:09, Sam 2:43, Dave 3:43, Sam 1:24 (times in the program video).
-                 video/hero-loop.mp4 is for computers, video/hero-loop-mobile.mp4 is a smaller upright cut for phones. Stills above show until the video is playing. -->
-            <video class="hero-vid" id="heroVid" muted loop playsinline preload="none" tabindex="-1" data-desktop="video/hero-loop.mp4" data-mobile="video/hero-loop-mobile.mp4" data-poster-desktop="images/hero-loop-poster.jpg" data-poster-mobile="images/hero-loop-mobile-poster.jpg"></video>
+                 video/hero-loop-cinematic.mp4 is for computers (same cut as hero-loop.mp4, with Sam and Dave moved right so the headline never covers them), video/hero-loop-mobile.mp4 is a smaller upright cut for phones. Stills above show until the video is playing. -->
+            <video class="hero-vid" id="heroVid" muted loop playsinline preload="none" tabindex="-1" data-desktop="video/hero-loop-cinematic.mp4" data-mobile="video/hero-loop-mobile.mp4" data-poster-desktop="images/hero-loop-cinematic-poster.jpg" data-poster-mobile="images/hero-loop-mobile-poster.jpg"></video>
         </div>
         <div class="hero-grid">
             <div class="hero-content">
