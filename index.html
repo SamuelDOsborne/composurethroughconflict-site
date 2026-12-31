@@ -1880,6 +1880,27 @@
             .cine-hero .hero-speakers { font-size: 18px; gap: 4px 10px; flex-wrap: wrap; }
         }
         @media (prefers-reduced-motion: reduce) { .cine .hero-vid { animation: none; } }
+
+        /* speaker sheet (PDF) link under the fees */
+        .sheet-row { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; margin-top: 32px; }
+        .sheet-row h3 { font-family: var(--t-display); font-weight: 800; font-size: 22px; letter-spacing: -.03em; line-height: 1.2; color: var(--t-head); margin: 0 0 6px; }
+        .sheet-row p { color: var(--t-muted); margin: 0; }
+        .sheet-row .btn { flex: 0 0 auto; border: 2px solid var(--t-head); text-align: center; }
+        .sheet-row .btn:hover { background: var(--t-head); color: var(--t-bg); }
+        @media (max-width: 768px) { .sheet-row { flex-direction: column; align-items: stretch; } }
+
+        /* menu: keep eight links on one line, and use the menu button on tablets */
+        .nav-links a { white-space: nowrap; }
+        @media (min-width: 1061px) and (max-width: 1240px) { .nav-links { gap: 20px; } }
+        @media (min-width: 769px) and (max-width: 1060px) {
+            .nav-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--t-bg); border-bottom: 1px solid var(--t-line); padding: 8px 40px 24px; }
+            .nav-links.open { display: flex; }
+            .nav-links a { display: block; padding: 15px 4px; font-size: 16px; border-bottom: 1px solid var(--t-line); }
+            nav:not(.scrolled) .nav-links a:not(.nav-cta) { color: var(--t-head); }
+            nav:not(.scrolled) .nav-links a:not(.nav-cta):hover { color: var(--t-accent); }
+            .nav-links li:last-child a.nav-cta { margin-top: 18px; text-align: center; padding: 12px 24px; }
+        }
     </style>
     <script>
         // Turn on motion before first paint (skipped for visitors who ask for reduced motion)
@@ -1908,6 +1929,7 @@
                 <li><a href="#results">Results</a></li>
                 <li><a href="#program">Program</a></li>
                 <li><a href="#fees">Fees</a></li>
+                <li><a href="composure-through-conflict-speaker-sheet.pdf" target="_blank" rel="noopener">Speaker Sheet</a></li>
                 <li><a href="#contact" class="nav-cta">Book</a></li>
             </ul>
         </div>
@@ -2296,6 +2318,13 @@
                 </ul>
             </div>
         </div>
+        <div class="sheet-row">
+            <div>
+                <h3>Sharing this with your committee?</h3>
+                <p>The one-page speaker sheet has the outcomes, ratings, bios and fees.</p>
+            </div>
+            <a href="composure-through-conflict-speaker-sheet.pdf" target="_blank" rel="noopener" class="btn btn-secondary">View Speaker Sheet (PDF)</a>
+        </div>
     </section>
 
     <!-- FAQ -->
@@ -2454,6 +2483,7 @@
             <a href="#speakers">Speakers</a>
             <a href="#program">Program</a>
             <a href="#fees">Fees</a>
+            <a href="composure-through-conflict-speaker-sheet.pdf" target="_blank" rel="noopener">Speaker Sheet</a>
             <a href="https://samosborne.net" target="_blank">SamOsborne.net</a>
         </div>
         <p class="footer-copy">© 2026 Sam Osborne & David J. Graf</p>
