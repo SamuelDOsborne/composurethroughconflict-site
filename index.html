@@ -1545,7 +1545,7 @@
         .cine .hero-title .tw { position: relative; }
         .cine .hero-title .tl { opacity: 0; transform: translateX(-1.6em) skewX(-14deg); filter: blur(8px); animation: sweepIn 1s cubic-bezier(.16,1,.3,1) var(--d) forwards; }
         @keyframes sweepIn { 50% { filter: blur(0); } to { opacity: 1; transform: none; filter: blur(0); } }
-        .cine .hero-title .tw::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.04em; height: .06em; background: var(--t-ps-em); transform: scaleX(0); transform-origin: left; animation: sweepLine 1.6s cubic-bezier(.65,0,.35,1) .8s forwards; }
+        .cine .hero-title .tw::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.04em; height: .06em; background: currentColor; transform: scaleX(0); transform-origin: left; animation: sweepLine 1.6s cubic-bezier(.65,0,.35,1) .8s forwards; }
         @keyframes sweepLine { 0% { transform: scaleX(0); transform-origin: left; } 50% { transform: scaleX(1); transform-origin: left; } 50.1% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
         /* "Composure" and "Conflict": a touch more space between the letters than the tight headline default */
         .cine-hero .hero-title .hw-sp { letter-spacing: -.025em; }
@@ -1855,8 +1855,7 @@
         .cine-hero h1.hero-title { color: #fff; max-width: none; font-size: clamp(56px, min(7.4vw, 12vh), 132px); line-height: .92; margin-bottom: clamp(16px, 2.6vh, 32px); }
         .hero-kicker { font-size: clamp(22px, 2vw, 28px); margin-bottom: 10px !important; }
         .hero-presented-by { margin: clamp(14px, 2.2vh, 24px) 0 6px; }
-        .hero-title em { color: #fff; }
-        .hero-presented-by, .hero-speakers .plus { color: var(--t-ps-em); }
+        .hero-title em, .hero-presented-by, .hero-speakers .plus { color: var(--t-ps-em); }
         .hero-kicker, .cine-hero .hero-speakers { color: #fff; }
         .cine-hero .hero-subtitle { color: rgba(255,255,255,.84); }
         .hero-speakers .cred { color: rgba(255,255,255,.72); }
@@ -1953,7 +1952,7 @@
         </div>
         <div class="hero-grid">
             <div class="hero-content">
-                <p class="hero-presented-by hfade" style="animation-delay:.3s;margin-top:0;margin-bottom:14px">Attorney Wellness Speakers for Conflict &amp; Civility</p>
+                <p class="hero-presented-by hfade" style="animation-delay:.3s;margin-top:0;margin-bottom:14px;color:#fff">Attorney Wellness Speakers for Conflict &amp; Civility</p>
                 <h1 class="hero-title" aria-label="Composure Through Conflict"><span class="hw hw-sp" style="animation-delay:.4s">Composure</span> <em class="hw hw-through"><span class="tw" aria-hidden="true"><span class="tl" style="--d:0.85s">T</span><span class="tl" style="--d:0.92s">h</span><span class="tl" style="--d:0.99s">r</span><span class="tl" style="--d:1.06s">o</span><span class="tl" style="--d:1.13s">u</span><span class="tl" style="--d:1.20s">g</span><span class="tl" style="--d:1.27s">h</span></span></em> <span class="hw hw-sp" style="animation-delay:1.5s">Conflict</span></h1>
                 <p class="hero-kicker hfade" style="animation-delay:2.1s">Stop Taking Things So Personally</p>
                 <p class="hero-subtitle hfade" style="animation-delay:2.3s">A keynote and workshop for attorneys on staying calm and clear-headed in conflict. Built for legal conferences, bar associations and law firms, with CLE materials provided.</p>
